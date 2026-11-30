@@ -250,6 +250,12 @@ main.mhome{height:100dvh;overflow:hidden;padding:calc(10px + env(safe-area-inset
 .demo{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 
+/* polish v1 (shared) */
+.toast{width:max-content;max-width:min(92vw,420px);line-height:1.45}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.input.bad,input.bad,select.bad,textarea.bad,.bad-grp{outline:2px solid #D93C3C!important;outline-offset:1px}
+.ferr{color:#D93C3C;font-size:14px;font-weight:600;margin:4px 2px 0}
+
 /* ===== المدير المالي: الألوان والشعار ===== */
 .btn{color:#0A1A4F!important}
 .btn.navy{background:linear-gradient(150deg,#1E3A8A,#0A1A4F)!important;color:#fff!important}
@@ -587,7 +593,7 @@ html.fkg-on,html.fkg-on body{overflow:hidden}
 <body>
 <div class="app" id="app"></div>
 <div id="sheet"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
 // ================= أيقونات =================
@@ -791,6 +797,9 @@ const mKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
 const dim=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
 const wkOf=dateStr=>Math.min(3,Math.floor((+dateStr.slice(8,10)-1)/7));
 let toastT,toastUndo=null;
+const fieldErr=(sel,msg)=>{try{document.querySelectorAll('.ferr').forEach(e=>e.remove());const el=typeof sel==='string'?document.querySelector(sel):sel;if(el){el.classList.add(el.matches('input,select,textarea')?'bad':'bad-grp');el.setAttribute('aria-invalid','true');const p=document.createElement('p');p.className='ferr';p.setAttribute('role','alert');p.textContent=msg;el.insertAdjacentElement('afterend',p);el.scrollIntoView({block:'center',behavior:'smooth'});if(el.matches('input,select,textarea'))el.focus({preventScroll:true})}}catch(e){}return toast(msg)};
+document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('bad')){t.classList.remove('bad');t.removeAttribute('aria-invalid');const n=t.nextElementSibling;if(n&&n.classList.contains('ferr'))n.remove()}},true);
+
 const toast=(m,undo)=>{const t=$('#toast');toastUndo=undo||null;t.innerHTML=`<span>${EMO(esc(m))}</span>${undo?`<button data-a="toastUndo">${T('undo')}</button>`:''}`;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),undo?3800:2400)};
 
 // ================= البيانات =================
@@ -1049,7 +1058,7 @@ const A={
  introNext(){S.flags.intro=true;save();if(!S.flags.onboard){view='ob';obStep=0}else{view='app';tab='home'}render()},
  pickStyle(v){S.comp.style=v;save();render()},
  obNext(){if(obStep===0){const n=$('#compName').value.trim();S.comp.name=n||(S.lang==='en'?'Assistant':'مساعد');save();obStep=1;knowStep=0}
-  else if(obStep===2){readOb();if(!(num(S.fin.income)>0))return toast(T('needAmt')+' — '+T('income'));if(!(num(S.fin.ess)>0))return toast(T('needAmt')+' — '+T('essentials'));const pd=Math.round(num(S.fin.payday));if(pd<1||pd>31)return toast(T('payday')+' 1–31');S.fin.payday=pd;save();obStep=3}
+  else if(obStep===2){readOb();if(!(num(S.fin.income)>0))return fieldErr('[data-fin=income]',T('needAmt')+' — '+T('income'));if(!(num(S.fin.ess)>0))return fieldErr('[data-fin=ess]',T('needAmt')+' — '+T('essentials'));const pd=Math.round(num(S.fin.payday));if(pd<1||pd>31)return fieldErr('[data-fin=payday]',T('payday')+' 1–31');S.fin.payday=pd;save();obStep=3}
   else if(obStep===3){if(S.goals.some(g=>!nm(g.n).trim()&&num(g.t)))return toast(T('needName2'));S.goals=S.goals.filter(g=>nm(g.n).trim()||num(g.t));save();obStep=4;D=null}
   window.scrollTo(0,0);render()},
  obBack(){{if(obStep===2)readOb();obStep=Math.max(0,obStep-1)}save();window.scrollTo(0,0);render()},
@@ -1075,7 +1084,7 @@ const A={
  vParse(){const s=($('#vIn')||{}).value||'';const p=parseVoice(s);if(!p)return toast(T('needAmt'));Object.assign(sheet.d,p);sheet.heard=1;renderSheet()},
  mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast(S.lang==='en'?'Voice isn\'t available here — type it instead':'الصوت مو متاح هني — اكتبها بدالها');const i=$('#vIn');if(i)i.focus();return}
   try{const r=new R();r.lang=S.lang==='en'?'en-US':'ar-KW';r.interimResults=false;sheet.rec=1;renderSheet();r.onresult=e=>{const t=e.results[0][0].transcript;sheet.rec=0;renderSheet();const i=$('#vIn');if(i){i.value=t;A.vParse()}};r.onerror=r.onend=()=>{if(sheet&&sheet.rec){sheet.rec=0;renderSheet()}};r.start()}catch(e){sheet.rec=0;renderSheet()}},
- txSave(){keepTx();const d=sheet.d;const a=num(d.a);if(!(a>0))return toast(T('needAmt'));if(!d.c)return toast(T('category'));const o={id:d.id||uid(),d:d.d||iso(today()),c:d.c,a:r3(a),note:{ar:d.note,en:d.note},ty:d.ty};
+ txSave(){keepTx();const d=sheet.d;const a=num(d.a);if(!(a>0))return fieldErr('#txA',T('needAmt'));if(!d.c)return toast(T('category'));const o={id:d.id||uid(),d:d.d||iso(today()),c:d.c,a:r3(a),note:{ar:d.note,en:d.note},ty:d.ty};
   const i=S.tx.findIndex(x=>x.id===o.id);if(i>=0)S.tx[i]=o;else S.tx.push(o);sheet=null;save();render();toast(T('savedT'))},
  txDel(){if(armed!=='t'){armed='t';renderSheet();return}const i=S.tx.findIndex(x=>x.id===sheet.d.id),x=S.tx[i];S.tx.splice(i,1);armed='';sheet=null;save();render();toast(T('deleted'),()=>{S.tx.splice(i,0,x);save();render()})},
  selWeek(v){selWeek=+v;render()},toggleComp(){S.set.comp=S.set.comp==='a'?'b':'a';save();render()},
@@ -1085,7 +1094,7 @@ const A={
  catEm(v){const c=S.cats[+v];c.em=CATEM[(CATEM.indexOf(c.em)+1)%CATEM.length];save();renderSheet()},
  newGoal(){armed='';sheet={t:'goal',isNew:1,g:{id:uid(),n:{ar:'',en:''},t:'',s:0,d:''}};renderSheet()},
  editGoal(id){armed='';const g=S.goals.find(x=>x.id===id);sheet={t:'goal',g:{...g}};renderSheet()},
- goalSave(){const n=$('#gN').value.trim(),t=num($('#gT').value),s=num($('#gS').value),d=$('#gD').value;if(!n)return toast(T('needName2'));if(!(t>0))return toast(T('needAmt'));
+ goalSave(){const n=$('#gN').value.trim(),t=num($('#gT').value),s=num($('#gS').value),d=$('#gD').value;if(!n)return fieldErr('#gN',T('needName2'));if(!(t>0))return fieldErr('#gT',T('needAmt'));
   const g=Object.assign(sheet.g,{n:{ar:n,en:n},t:r3(t),s:r3(s),d});const old=S.goals.find(x=>x.id===g.id);
   const apply=()=>{const i=S.goals.findIndex(x=>x.id===g.id);if(i>=0)S.goals[i]=g;else S.goals.push(g);sheet=null;save();render();toast(T('savedT'))};
   if(old&&(old.t!==g.t||old.d!==g.d))ask2(T('confirmEdit'),`${nm(g.n)}: ${kd(old.t)} → ${kd(g.t)}${old.d!==g.d?`\n${old.d||'—'} → ${g.d||'—'}`:''}`,apply);else apply()},
@@ -1095,7 +1104,7 @@ const A={
  rep(v){repMode=v;render()},
  quickAsk(v){if(tab!=='ask'){hist=[];tab='ask'}answer(v)},
  askSend(){const i=$('#askIn');const v=i.value;i.value='';free(v)},
- buyGo(){const amt=num(($('#buyAmt')||{}).value),cid=($('#buyCat')||{}).value;if(!(amt>0))return toast(T('needAmt'));const m=S.chat[S.chat.length-1];if(m)delete m.form;me(`${kd(amt)} · ${nm(catById(cid).n)}`);buyImpact(amt,cid)},
+ buyGo(){const amt=num(($('#buyAmt')||{}).value),cid=($('#buyCat')||{}).value;if(!(amt>0))return fieldErr('#buyAmt',T('needAmt'));const m=S.chat[S.chat.length-1];if(m)delete m.form;me(`${kd(amt)} · ${nm(catById(cid).n)}`);buyImpact(amt,cid)},
  opt(k){const en=S.lang==='en',p=pending;const m=S.chat[S.chat.length-1];if(m)delete m.opts;
   if(k==='tips'){me(en?'Show options':'ورني الخيارات');const w=curWeek();const top=S.cats.map(c=>({c,s:monthTx().filter(x=>counted(x)&&x.c===c.id).reduce((a,x)=>a+num(x.a),0)})).sort((a,b)=>b.s-a.s)[0];say(en?`• Lower "${top?nm(top.c.n):''}" a little for the rest of the month\n• Switch compensation to ${S.set.comp==='a'?'spreading over weeks':'a next-week target'}\n• Leave the plan as it is — your call`:`• خفف «${top?nm(top.c.n):''}» شوي لباقي الشهر\n• غيّر التعويض لـ${S.set.comp==='a'?'التوزيع على الأسابيع':'هدف للأسبوع الجاي'}\n• أو خل الخطة مثل ما هي — القرار لك`);return}
   if(!p)return;const c=catById(p.cid);
