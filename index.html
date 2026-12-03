@@ -599,6 +599,34 @@ html.fkg-on,html.fkg-on body{overflow:hidden}
 .fkg-rem input:checked+.bx{background:var(--fkg-acc,#1E3A8A);border-color:var(--fkg-acc,#1E3A8A);color:var(--fkg-ink,#fff)}
 .fkg-rem input:focus-visible+.bx{outline:3px solid color-mix(in srgb,var(--fkg-acc,#1E3A8A) 45%,transparent);outline-offset:2px}
 
+/* ===== app feel v3: no sideways scrolling, less vertical scrolling, 44px targets ===== */
+.quad .mini{overflow:hidden}
+.quad .mini>.ms{flex:1 1 0;width:auto;max-width:112px}
+.quad .mini>.ms.empty2{max-width:none}
+.ms.more .big{font-size:18px}
+.sheet .chip{height:44px}
+.quad .ms .nm2{-webkit-line-clamp:2;line-height:1.2;text-align:center}
+.quickq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+.quickq button{flex:initial;height:auto;min-height:44px;padding:4px 10px;border-radius:14px;white-space:normal;line-height:1.25}
+.hb{width:44px;height:44px}
+.weeknav button{height:44px}
+.inl{height:44px}
+.crow{padding:6px 10px}.bar2{margin-top:4px}
+main.t-budget .crow .t .pc{min-width:42px;text-align:end}
+.inw{display:flex;align-items:center;gap:4px;flex:none;font-size:12.5px;color:var(--muted)}.inw .inl{width:64px}
+main.t-budget .crow .t .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg button{min-height:44px;min-width:44px}
+.stepper button{width:44px;height:44px}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.rgrid .crow{margin:0;padding:7px 9px}.rgrid .crow .t .ci{width:26px;height:26px;font-size:15px;border-radius:8px}.rgrid .crow .t .tx b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rgrid .crow .t .tx small{font-size:11.5px;line-height:1.3}.rgrid .crow .t .pc{font-size:13.5px}
+.rgrid .crow:last-child:nth-child(odd){grid-column:1/-1}
+.sthow summary{cursor:pointer;font-size:12.5px;color:var(--acc);font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}.sthow summary::-webkit-details-marker{display:none}.sthow summary::after{content:"▾";margin-inline-start:6px}.sthow[open] summary::after{content:"▴"}
+.grp>summary{list-style:none;cursor:pointer}.grp>summary::-webkit-details-marker{display:none}.grp:not([open])>summary{border-bottom:0}
+.grp .gchev{display:flex;color:var(--muted)}.grp .gchev svg{width:18px;height:18px;transition:transform .15s}.grp[open] .gchev svg{transform:rotate(-90deg)}[dir=ltr] .grp .gchev svg{transform:scaleX(-1)}[dir=ltr] .grp[open] .gchev svg{transform:scaleX(-1) rotate(-90deg)}
+.quad .qh{min-height:44px}
+@media (max-height:740px){.quad .qh{min-height:0}}
+@media (min-width:900px){main.t-budget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-content:start;max-width:1040px;margin-inline:auto}main.t-budget>*{grid-column:1/-1;max-width:none!important;margin-inline:0!important}main.t-budget>.crow,main.t-budget>.trow{grid-column:auto}}
+@media (min-width:900px){main.t-me{column-count:2;column-gap:14px;max-width:1040px;margin-inline:auto}main.t-me>*{break-inside:avoid;max-width:none!important}}
 /* ===== FIKKHA wide screens (iPad / laptop) — phone layout unchanged ===== */
 @media (min-width:760px){
  #app.app{max-width:1040px!important}
@@ -990,21 +1018,26 @@ function defaultCats(flex){const w=Math.max(0,flex/4);const sh=[.35,.15,.25,.15,
 function stageMini(st){const ks=['protect','balance','build','grow'];return `<div class="card sm"><div class="smh"><b>${T('stage')}</b><span class="stage" style="background:${STC[st.k]}22;color:${STC[st.k]}">${T(STN[st.k])}</span></div><div class="stgrid">${ks.map(k=>`<div class="${k===st.k?'on':''}" style="${k===st.k?`background:${STC[k]}`:''}">${T(STN[k])}</div>`).join('')}</div><p class="smw">${st.why.map(esc).join(' · ')}</p></div>`}
 function stageCard(st){const ks=['protect','balance','build','grow'];return `<div class="card" style="padding:10px 12px"><div style="display:flex;justify-content:space-between;align-items:center"><b>${T('stage')}</b><span class="stage" style="background:${STC[st.k]}22;color:${STC[st.k]}">${T(STN[st.k])}</span></div>
  <div class="stgrid">${ks.map(k=>`<div class="${k===st.k?'on':''}" style="${k===st.k?`background:${STC[k]}`:''}">${T(STN[k])}</div>`).join('')}</div>
- <p style="margin:4px 0;font-size:14px;line-height:1.6">${T(STN[st.k]+'D')}</p><p style="margin:0;font-size:12.5px;color:var(--muted)">${T('stHow')}: ${st.why.map(esc).join(' · ')}</p><p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">${T('stMove')}</p></div>`}
+ <p style="margin:4px 0;font-size:14px;line-height:1.6">${T(STN[st.k]+'D')}</p><details class="sthow"><summary>${T('stHow')}</summary><p style="margin:0;font-size:12.5px;color:var(--muted)">${st.why.map(esc).join(' · ')}</p><p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">${T('stMove')}</p></details></div>`}
 
 const TABS=[['budget',I.cal],['reports',I.chart],['home',I.home],['ask',I.chat],['me',I.user]];
 function shell(){const nn=notifs().length;let title='',body;
  if(tab==='home')body=homeV();else if(tab==='budget'){title=T('budget');body=budgetV()}else if(tab==='reports'){title=T('reports');body=reportsV()}else if(tab==='ask'){title=S.comp.name||T('ask');body=askV()}else if(tab==='goals'){title=T('goalsB');body=goalsV()}else{title=T('me');body=meV()}
  const root=TABS.some(t=>t[0]===tab);
  return `${tab==='home'?'':`<header class="head">${root?'':`<button class="hb" data-a="back" aria-label="back"><span class="flip" style="display:flex">${I.back}</span></button>`}${CARD(40,1)}<div class="t">${esc(title)}</div><button class="hb" data-a="gsOpen" aria-label="${S.lang==='en'?'Search':'بحث'}">${gsIco}</button><button class="hb" data-a="notifs" aria-label="${T('notifs')}">${I.bell}${nn?`<span class="badge">${nn}</span>`:''}</button></header>`}
- <main class="${tab==='home'?'mhome':''}">${body}</main>
+ <main class="${tab==='home'?'mhome':'t-'+tab}">${body}</main>
  ${tab==='ask'?`<div class="askbar"><input id="askIn" placeholder="${T('askPh')}"><button data-a="askSend" aria-label="send"><span class="flip" style="display:flex">${I.send}</span></button></div>`:''}
  <nav class="tabs">${TABS.map(([k,ic])=>k==='home'?`<button class="hm ${tab==='home'?'on':''}" data-a="tab" data-v="home"><span class="c">${ic}</span><span>${T('home')}</span></button>`:`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}">${ic}<span>${T(k)}</span></button>`).join('')}</nav>
  ${tab==='home'&&showName?`<div class="npbg"></div><div class="npop" role="dialog" aria-modal="true"><div class="nhd">${CARD(90)}<b>${T('namePrompt')}</b></div><input class="input" id="npName" placeholder="${T('namePh')}"><div class="row"><button class="btn sm" data-a="npSave">${T('reg')}</button><button class="btn soft sm" data-a="npCancel">${T('cancel')}</button></div></div>`:''}`}
 
 // ---------- الرئيسية ----------
 const msAdd=(a,v,ic,l)=>`<button class="ms add" data-a="${a}" data-v="${v||''}"><span class="pl">${ic}</span>${l}</button>`;
-const band=(h,ic,t,sub,goto,items,add,empty)=>`<section class="qc" style="--h:${h}"><span class="wm">${ic}</span><button class="qh" data-a="tab" data-v="${goto}"><span class="qi">${ic}</span><span class="tt"><b>${t}</b><small>${sub}</small></span><span class="more">${T('all')}${I.chev}</span></button><div class="rowx"><div class="mini">${items.length?items.join(''):`<div class="ms empty2">${empty}</div>`}</div>${add}</div></section>`;
+const homeCap=()=>{const W=innerWidth,q=Math.min(W,1064)-24,col=W>=760?(q-12)/2:Math.min(W,480)-24;return Math.max(2,Math.min(6,Math.floor((col-22-88+8)/78)))};let lastCap=homeCap();
+function capItems(items,goto){const c=homeCap();if(items.length<=c)return items;const n=items.length-(c-1);return items.slice(0,c-1).concat(`<button class="ms more" data-a="tab" data-v="${goto}"><span class="big" dir="ltr">+${n}</span><span class="lbl">${T('all')}</span></button>`)}
+addEventListener('resize',()=>{const c=homeCap();if(c!==lastCap){lastCap=c;if(view==='app'&&tab==='home'&&!sheet)render()}});
+let txAll=false;const SG={};document.addEventListener('toggle',e=>{const g=e.target&&e.target.dataset&&e.target.dataset.g;if(g)SG[g]=e.target.open},true);
+const GRP=(k,ic,t,sub,inner)=>`<details class="card grp" data-g="${k}" ${SG[k]?'open':''}><summary class="set"><span class="si">${ic}</span><div class="tx">${t}${sub?`<small>${sub}</small>`:''}</div><span class="gchev">${I.chev}</span></summary>${inner}</details>`;
+const band=(h,ic,t,sub,goto,items,add,empty)=>`<section class="qc" style="--h:${h}"><span class="wm">${ic}</span><button class="qh" data-a="tab" data-v="${goto}"><span class="qi">${ic}</span><span class="tt"><b>${t}</b><small>${sub}</small></span><span class="more">${T('all')}${I.chev}</span></button><div class="rowx"><div class="mini">${items.length?capItems(items,goto).join(''):`<div class="ms empty2">${empty}</div>`}</div>${add}</div></section>`;
 const pb=(p,c)=>`<span class="pb"><i style="width:${Math.min(100,Math.max(3,p))}%;background:${c}"></i></span>`;
 function homeV(){const nn=notifs().length,t=totals(),d=new Date(),w=curWeek(),st=stageOf();const sm=spentMonth(),mf=monthFlex(),wb=weekBudget(),sw=spentWeek(w);
  const an=homeAnim?'':' anim';homeAnim=true;
@@ -1021,11 +1054,11 @@ function homeV(){const nn=notifs().length,t=totals(),d=new Date(),w=curWeek(),st
 function budgetV(){const w=selWeek??curWeek(),wb=weekBudget(),sw=spentWeek(w),cp=compensation(w);const txs=weekTx(w).sort((a,b)=>b.d.localeCompare(a.d));
  return `<div class="weeknav">${[0,1,2,3].map(i=>`<button class="${i===w?'on':''}" data-a="selWeek" data-v="${i}">${T('weekN',i+1)}</button>`).join('')}</div>
  <div class="kpi"><div><b>${kd(wb)}</b><small>${T('planned')}</small></div><div><b style="color:${sw>wb?'#D97706':'inherit'}">${kd(sw)}</b><small>${T('spent')}</small></div><div><b>${kd(Math.abs(wb-sw))}</b><small>${sw>wb?T('over'):T('remain')}</small></div></div>
- ${S.cats.map(c=>{const s=spentCat(c.id,w),a=num(c.w),p=a?Math.round(s/a*100):0;return `<div class="crow ${p>100?'over':''}"><div class="t"><span class="ci" style="background:color-mix(in srgb,#0EA5A0 12%,var(--card))">${c.em}</span><span class="tx"><b>${esc(nm(c.n))}</b><small>${kd(s)} ${T('ofA')} <input class="inl" inputmode="decimal" data-catw="${c.id}" value="${a}"> · ${s>a?T('over')+' '+kd(s-a):T('remain')+' '+kd(a-s)}</small></span><span class="pc">${p}%</span></div><div class="bar2"><i style="width:${Math.min(100,p)}%;background:${p>100?'#D97706':'#0EA5A0'}"></i></div></div>`}).join('')}
+ ${S.cats.map(c=>{const s=spentCat(c.id,w),a=num(c.w),p=a?Math.round(s/a*100):0;return `<div class="crow ${p>100?'over':''}"><div class="t"><span class="ci" style="background:color-mix(in srgb,#0EA5A0 12%,var(--card))">${c.em}</span><span class="tx"><b>${esc(nm(c.n))}</b><small>${kd(s)} · ${s>a?T('over')+' '+kd(s-a):T('remain')+' '+kd(a-s)}</small></span><label class="inw"><span>${T('ofA')}</span><input class="inl" inputmode="decimal" data-catw="${c.id}" value="${a}"></label><span class="pc">${p}%</span></div><div class="bar2"><i style="width:${Math.min(100,p)}%;background:${p>100?'#D97706':'#0EA5A0'}"></i></div></div>`}).join('')}
  ${S.cats.some(c=>spentCat(c.id,w)>num(c.w))?`<div class="note">${I.info}<span>${T('catOverNote')}</span></div>`:''}
  ${cp?`<div class="note amber">${I.alert}<span><b>${T('overT')}: ${kd(cp.over)}</b><br>${S.set.comp==='a'?`${T('compA')}: ${kd(wb)} − ${kd(cp.a)} = <b>${kd(Math.max(0,wb-cp.a))}</b>`:`${T('compB')}: ${kd(cp.over)} ÷ ${cp.wl} = <b>${kd(cp.b)}</b> ${T('weekly')}`}${(S.set.comp==='a'?cp.unrealA:cp.unrealB)?`<br>${T('unreal')}`:''}<br><button class="tbtn" style="padding:4px 0;display:inline" data-a="toggleComp">${T('compNow')}: ${S.set.comp==='a'?T('compB'):T('compA')} ⇄</button></span></div>`:''}
  <div class="row" style="margin:6px 0 8px"><button class="btn sm" data-a="addTx">${I.plus} ${T('addT')}</button><button class="btn soft sm" data-a="editCats">${I.edit} ${T('editCats')}</button></div>
- <p class="label2">${T('txs')}</p>${txs.length?txs.map(txRow).join(''):`<div class="empty"><b>${T('noTx')}</b></div>`}`}
+ <p class="label2">${T('txs')}</p>${txs.length?(txAll||txs.length<=5?txs:txs.slice(0,4)).map(txRow).join('')+(txs.length>5?`<button class="btn soft sm" data-a="txAll">${txAll?'▴':'▾'} ${T('all')} (${txs.length})</button>`:''):`<div class="empty"><b>${T('noTx')}</b></div>`}`}
 function txRow(x){const c=catById(x.c);return `<button class="trow ${counted(x)?'':'x'}" data-a="editTx" data-v="${x.id}"><span class="ci" style="background:var(--card2)">${x.ty==='transfer'?'🔁':x.ty==='refund'?'↩️':(c?c.em:'🧾')}</span><span class="tx"><b>${esc(nm(x.note))||esc(c?nm(c.n):'')}</b><small>${esc(c?nm(c.n):'')} · ${x.d.slice(8)}/${x.d.slice(5,7)}${x.ty==='refund'?' · '+T('refundNote'):counted(x)?'':' · '+T('notCounted')}${x.demo?' · '+T('sample'):''}</small></span><span class="am">${x.ty==='refund'?'+ ':''}${kd(x.a)}</span></button>`}
 
 // ---------- الأهداف ----------
@@ -1045,9 +1078,9 @@ function reportsV(){const w=curWeek(),t=totals(),st=stageOf();let rows,plan,act;
  return `<div class="seg" style="margin-bottom:8px;display:flex"><button style="flex:1" class="${repMode==='w'?'on':''}" data-a="rep" data-v="w">${T('repW')}</button><button style="flex:1" class="${repMode==='m'?'on':''}" data-a="rep" data-v="m">${T('repM')}</button></div>
  <div class="kpi"><div><b>${kd(plan)}</b><small>${T('planned')}</small></div><div><b style="color:${act>plan?'#D97706':'inherit'}">${kd(act)}</b><small>${T('actual')}</small></div><div><b>${kd(Math.abs(plan-act))}</b><small>${act>plan?T('over'):T('remain')}</small></div></div>
  ${repMode==='m'?`<div class="note gold">${I.chart}<span>${T('forecast')}: <b>${kd(fc)}</b> <span class="tagE e">${T('e')}</span><br><small>${S.lang==='en'?`spent ${kd(spentMonth())} in ${today().getDate()} days × ${dim(today())} days`:`صرفت ${kd(spentMonth())} خلال ${today().getDate()} يوم × ${dim(today())} يوم`}</small></span></div>`:''}
- ${rows.map(r=>{const p=r.p?Math.round(r.a/r.p*100):0;return `<div class="crow ${p>100?'over':''}"><div class="t"><span class="ci" style="background:var(--card2)">${r.c.em}</span><span class="tx"><b>${esc(nm(r.c.n))}</b><small>${T('planned')} ${kd(r.p)} · ${T('actual')} ${kd(r.a)}</small></span><span class="pc">${p}%</span></div><div class="bar2"><i style="width:${Math.min(100,p)}%;background:${p>100?'#D97706':'#0EA5A0'}"></i></div></div>`}).join('')}
+ <div class="rgrid">${rows.map(r=>{const p=r.p?Math.round(r.a/r.p*100):0;return `<div class="crow ${p>100?'over':''}"><div class="t"><span class="ci" style="background:var(--card2)">${r.c.em}</span><span class="tx"><b>${esc(nm(r.c.n))}</b><small>${T('planned')} ${kd(r.p)} · ${T('actual')} ${kd(r.a)}</small></span><span class="pc">${p}%</span></div><div class="bar2"><i style="width:${Math.min(100,p)}%;background:${p>100?'#D97706':'#0EA5A0'}"></i></div></div>`}).join('')}</div>
  ${stageCard(st)}
- <p class="label2">🏅 ${T('achv')}</p><div class="card" style="padding:8px 12px">${ach.map(a=>`<div class="planrow"><span style="color:var(--ink)">✓ ${esc(a)}</span></div>`).join('')}</div>
+ ${GRP('ach',I.target,T('achv'),ach.length?'✓ '+esc(ach[0]):'',`<div style="padding:0 0 4px">${ach.map(a=>`<div class="planrow"><span style="color:var(--ink)">✓ ${esc(a)}</span></div>`).join('')}</div>`)}
  <div class="note gold">${I.spark}<span><b>${T('nextStep')}:</b> ${esc(step)}</span></div>`}
 
 // ---------- الرفيق ----------
@@ -1106,17 +1139,16 @@ function meV(){const seg=(k,opts,cur)=>`<div class="seg">${opts.map(([v,l])=>`<b
  return `${FKG.card()}<div class="card"><div class="set"><span class="si">${I.user}</span><div class="tx"><input class="input" id="setName" value="${esc(S.user.name)}" placeholder="${T('name')}" style="height:44px"></div></div>
  <div class="set"><span class="si">${I.globe}</span><div class="tx">${T('lang')}</div>${seg('setLang',[['ar','العربية'],['en','English']],S.lang)}</div>
  <div class="set"><span class="si">${I.moon}</span><div class="tx">${T('theme')}</div>${seg('setTheme',[['auto',T('auto')],['light',T('light')],['dark',T('dark')]],S.set.theme)}</div></div>
- <p class="label2">${T('compStyle')}</p><div class="card"><div class="set"><span class="si">${I.chat}</span><div class="tx"><input class="input" id="setComp" value="${esc(S.comp.name)}" placeholder="${T('compName')}" style="height:44px"></div></div>
+ ${GRP('comp',I.chat,T('compStyle'),esc(S.comp.name||'')+' · '+T('st_'+S.comp.style),`<div class="set"><span class="si">${I.chat}</span><div class="tx"><input class="input" id="setComp" value="${esc(S.comp.name)}" placeholder="${T('compName')}" style="height:44px"></div></div>
  <div class="set" style="flex-wrap:wrap">${seg('setStyle',[['formal',T('st_formal')],['friendly',T('st_friendly')],['calm',T('st_calm')],['analytic',T('st_analytic')]],S.comp.style)}</div><div class="set"><span class="si">${I.target}</span><div class="tx">${S.lang==='en'?'Goal slots':'عدد خانات الأهداف'}</div><div class="stepper"><button data-a="slots" data-v="-1">−</button><b>${Math.max(3,+S.set.goalSlots||3)}</b><button data-a="slots" data-v="1">+</button></div></div>
  <div class="set"><span class="si">${I.bell}</span><div class="tx">${T('alerts')}</div>${seg('setAlerts',T('alertsL').map((l,i)=>[i,l]),S.set.alerts)}</div>
- <div class="set" style="flex-wrap:wrap"><span class="si">${I.refresh}</span><div class="tx">${T('compMode')}<small>${S.set.comp==='a'?T('compA'):T('compB')}</small></div>${seg('setComp2',[['a','A'],['b','B']],S.set.comp)}</div></div>
- <p class="label2">${T('myData')}</p><div class="card"><div class="planrow"><span>${T('inc')}</span><b>${kd(t.inc)}</b></div><div class="planrow"><span>${T('commit')}</span><b>${kd(t.fixed)}</b></div><div class="planrow"><span>${T('cards')}</span><b>${kd(S.fin.cards)}</b></div><div class="planrow"><span>${T('savings')}</span><b>${kd(S.fin.sav)}</b></div>
- <button class="set" data-a="editData"><span class="si">${I.edit}</span><div class="tx">${T('editData')}</div></button><button class="set" data-a="editCats"><span class="si">${I.cal}</span><div class="tx">${T('editCats')}</div></button></div>
- <p class="label2">${T('data')} <small style="font-weight:400">· ${T('dataD')}</small></p>
- <div class="card"><button class="set" data-a="exportCsv"><span class="si">${sv('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}</span><div class="tx">${T('exportCsv')}<small>${S.lang==='en'?'Excel / Numbers · backup':'Excel / Numbers · نسخة احتياطية'}</small></div></button><button class="set" data-a="restore"><span class="si">${I.refresh}</span><div class="tx">${T('restore')}</div></button>
+ <div class="set" style="flex-wrap:wrap"><span class="si">${I.refresh}</span><div class="tx">${T('compMode')}<small>${S.set.comp==='a'?T('compA'):T('compB')}</small></div>${seg('setComp2',[['a','A'],['b','B']],S.set.comp)}</div>`)}
+ ${GRP('mydata',I.wallet,T('myData'),T('inc')+' '+kd(t.inc)+' · '+T('commit')+' '+kd(t.fixed),`<div class="planrow"><span>${T('inc')}</span><b>${kd(t.inc)}</b></div><div class="planrow"><span>${T('commit')}</span><b>${kd(t.fixed)}</b></div><div class="planrow"><span>${T('cards')}</span><b>${kd(S.fin.cards)}</b></div><div class="planrow"><span>${T('savings')}</span><b>${kd(S.fin.sav)}</b></div>
+ <button class="set" data-a="editData"><span class="si">${I.edit}</span><div class="tx">${T('editData')}</div></button><button class="set" data-a="editCats"><span class="si">${I.cal}</span><div class="tx">${T('editCats')}</div></button>`)}
+ ${GRP('data',I.shield||I.refresh,T('data'),T('dataD'),`<button class="set" data-a="exportCsv"><span class="si">${sv('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}</span><div class="tx">${T('exportCsv')}<small>${S.lang==='en'?'Excel / Numbers · backup':'Excel / Numbers · نسخة احتياطية'}</small></div></button><button class="set" data-a="restore"><span class="si">${I.refresh}</span><div class="tx">${T('restore')}</div></button>
  <button class="set" data-a="replay"><span class="si">${I.spark}</span><div class="tx">${T('replay')}</div></button>
- <button class="set" data-a="wipe"><span class="si" style="background:var(--red-soft);color:var(--red)">${I.trash}</span><div class="tx" style="color:var(--red)">${armed==='wipe'?T('resetSure'):T('reset')}</div></button></div>
- <p class="label2">📚 ${T('learn')}</p><div class="card"><a class="set" href="https://www.consumerfinance.gov/consumer-tools/budgeting/" target="_blank" rel="noopener"><span class="si">${I.book}</span><div class="tx">CFPB — Budgeting<small>consumerfinance.gov</small></div></a><a class="set" href="https://www.investor.gov/" target="_blank" rel="noopener"><span class="si">${I.book}</span><div class="tx">Investor.gov<small>${S.lang==='en'?'Investing basics':'أساسيات الاستثمار'}</small></div></a></div>
+ <button class="set" data-a="wipe"><span class="si" style="background:var(--red-soft);color:var(--red)">${I.trash}</span><div class="tx" style="color:var(--red)">${armed==='wipe'?T('resetSure'):T('reset')}</div></button>`)}
+ ${GRP('learn',I.book,T('learn'),'CFPB · Investor.gov',`<a class="set" href="https://www.consumerfinance.gov/consumer-tools/budgeting/" target="_blank" rel="noopener"><span class="si">${I.book}</span><div class="tx">CFPB — Budgeting<small>consumerfinance.gov</small></div></a><a class="set" href="https://www.investor.gov/" target="_blank" rel="noopener"><span class="si">${I.book}</span><div class="tx">Investor.gov<small>${S.lang==='en'?'Investing basics':'أساسيات الاستثمار'}</small></div></a>`)}
  <p class="demo">${T('disclaimer')}<br>BILAI — ${S.lang==='en'?'Trial version · Idea & development: Abdulrahman Al-Fahad':'نسخة تجريبية · الفكرة والتطوير: عبدالرحمن الفهد'}<br><span class="fakkah" style="margin-top:6px;color:var(--ink)">${NOTCH}FIKKHA</span></p>`}
 
 // ---------- النوافذ ----------
@@ -1218,6 +1250,7 @@ const A={
  wipe(){if(armed!=='wipe'){armed='wipe';render();return}const lang=S.lang;S=fresh();S.lang=lang;S.flags={intro:true,notice:true,onboard:false,asked:false};armed='';save();view='ob';obStep=0;render()},
 };
 function keepTx(){if(!sheet||sheet.t!=='tx')return;const a=$('#txA'),d=$('#txD'),n=$('#txN');if(a)sheet.d.a=a.value;if(d)sheet.d.d=d.value;if(n)sheet.d.note=n.value}
+A.txAll=()=>{txAll=!txAll;render()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const f=A[t.dataset.a];if(f)f(t.dataset.v,e)});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.bill){const [i,k]=t.dataset.bill.split('|');S.fin.bills[+i][k]=k==='a'?num(t.value):t.value;save()}
@@ -1262,7 +1295,7 @@ const gsMake=cfg=>{let el=null,inp=null,box=null,tm=0,more={},cur=[],prevFocus=n
  document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&(e.key==='k'||e.key==='K')&&cfg.ready()){e.preventDefault();open()}});
  return {open,close,isOpen:()=>!!el,flash,N}};
 const gsTab=(t,fn)=>{if(view!=='app')return false;A.tab(t);if(fn)fn();return true};
-const gsSet=sel=>()=>{if(!gsTab('me'))return;GSB.flash(()=>{const n=document.querySelector(sel);return n&&(n.closest('.set,.card')||n)})};
+const gsSet=sel=>()=>{if(!gsTab('me'))return;GSB.flash(()=>{const n=document.querySelector(sel);const dg=n&&n.closest('details');if(dg&&!dg.open){dg.open=true;SG[dg.dataset.g]=true}return n&&(n.closest('.set,.card')||n)})};
 const GSB=gsMake({app:'BILAI',lang:()=>S.lang==='en'?'en':'ar',esc,icon:gsIco,x:I.x,groups:['data','cats','sec','set'],ready:()=>view==='app'&&!document.getElementById('fkg'),
  str:k=>({cats:S.lang==='en'?'Categories':'التصنيفات'})[k],
  sec(){const X=(a,e)=>S.lang==='en'?e:a;return [
